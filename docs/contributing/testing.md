@@ -204,8 +204,10 @@ The tests run a test build of devvm, which is one made with `-ldflags "-X github
 | Variable | Stands in for |
 | --- | --- |
 | `DEVVM_HOST_MISE` | devvm's pinned and checked mise on the host |
+| `DEVVM_TOOL_SLOTS` | `backend.MaxToolSlots`, the most tool images that build side by side, which the host's memory, CPUs and free space lower further |
 | `DEVVM_KVM` | Linux's `/dev/kvm` |
-| `DEVVM_UBUNTU_URL` | `https://cloud-images.ubuntu.com/releases/resolute`, where devvm finds Ubuntu's dated releases |
+| `DEVVM_UBUNTU_URL` | `https://cloud-images.ubuntu.com/releases/resolute`, where devvm finds Ubuntu's dated releases and downloads the cloud image from. A `file://` address is read from disk, and devvm copies the image into its own folder as it does a download |
+| `DEVVM_LIMA_TEMPLATES` | the folder of Lima's own templates beside `limactl`, whose cloud images `devvm gc --caches` never frees from Lima's cache: the CLI tests' stub `limactl` has none |
 | `DEVVM_UBUNTU_RELEASE` | the newest dated release, which devvm pins base to: the end-to-end tests pin their own, `e2eUbuntuRelease`, so its images stay cached between runs, and devvm checks it as it does the newest |
 | `DEVVM_UNREVIEWED` | the refusal of unreviewed emulations ([unreviewed emulations](#unreviewed-emulations)) |
 | `DEVVM_SSH_PORTS` | the 17 ports every browser refuses, which VMs' ssh comes from (`ports.SSHPorts`). It's a comma-separated list of the CLI test sandbox's own ports, so sandboxes running at once never share them |
@@ -216,7 +218,7 @@ The tests run a test build of devvm, which is one made with `-ldflags "-X github
 | `DEVVM_CLIP_TOOLS` | where devvm paste finds the clipboard tools: macOS's `/usr/bin/osascript` and `/usr/bin/pbcopy`, and `wl-paste`, `wl-copy` and `xclip` in Linux's system folders, so the tests' stand-ins run in their place |
 | `DEVVM_PASTE_WAIT` | how long devvm paste waits for its script in the VM, in seconds, in place of 10 minutes for a write and 2 for a count or a delete, so a script whose VM never answers reaches the limit at once |
 
-The settings that the [environment table](../using/settings.md#environment) lists, such as `DEVVM_LIMA_HOME`, `DEVVM_SECRET_SERVICE` and `DEVVM_NO_TOOL_CHECK`, are yours to set, so every build reads them.
+The settings that the [environment table](../using/settings.md#environment) lists, such as `DEVVM_LIMA_HOME`, `DEVVM_SECRET_SERVICE` and `DEVVM_NO_TOOL_CHECK`, are yours to set, so every build reads them. Sandboxes for manual runs that have data folders of their own but share one `DEVVM_LIMA_HOME` lock only their own shared tools, so don't build shared tools or run `devvm gc` in two of them at once: either can delete a build VM that the other is still using ([building tools](../internals/images.md#building-tools)).
 
 ## Tests on real Lima
 
@@ -331,8 +333,10 @@ The parsers of what a VM can write, its output and its files, and of what comes 
 | `FuzzCapture` | `internal/agentlogin` | Whatever an agent's token endpoint replies to whatever request, for every agent whose login devvm captures, the VM's reply is a JSON object holding none of the reply's tokens, and a reply that isn't captured leaves the store unwritten. |
 | `FuzzSplit` | `internal/redact` | A password that `String` finds in a line, in a URL of at most the tail's length, never reaches the log when the line comes in parts of any size and is written after each part as far as `Split` lets it, as the run log writes it. |
 | `FuzzStrip` | `internal/jsonc` | `Strip` keeps every offset, blanking bytes with spaces and keeping newlines, leaves JSON as it is, and, against `encoding/json`, makes JSON with comments, trailing commas and a byte order mark read as the same value as the JSON without them. |
-| `FuzzParsePublicKey` | `internal/upgrade` | A minisign public key is read only from one base64 line, alone or after its untrusted comment, as exactly its key ID and its Ed25519 key. |
-| `FuzzVerify` | `internal/upgrade` | A signature verifies only the data its key's holder signed, with the trusted comment that was signed. |
+| `FuzzParsePublicKey` | `internal/minisign` | A minisign public key is read only from one base64 line, alone or after its untrusted comment, as exactly its key ID and its Ed25519 key. |
+| `FuzzCheck` | `internal/minisign` | A signature checks out only for the data its key's holder signed, and only with the trusted comment that was signed, exactly. |
+| `FuzzKeysCheck` | `internal/minisign` | A manifest checks out only as the one signed, for the subject signed, and when at least two roles' files are each a signature of it by that role's own key. |
+| `FuzzSumOf` | `internal/upgrade` | A file's hash in `SHA256SUMS` is the first field of the first line that is exactly a 64-character hash and the file's name, and such a line is always found. |
 | `FuzzEntryName` | `internal/upgrade` | An archive's entry is taken only as the release's folder or as a regular file right in it, which lands in the folder `unpack` makes and nowhere else. |
 | `FuzzUnpack` | `internal/upgrade` | `unpack` writes only regular files right in the folder it makes, `devvm` among them, each as the archive has it, `devvm` executable and the rest not, at most `unpackCap` in all and nothing outside the folder. An archive it refuses leaves no folder. |
 | `FuzzParseHostKeys` | `internal/vmssh` | Each host key taken from what a VM shows is of a type ssh has, with no certificate, marker or pattern, in strict base64 of at most `keyMax` that names its own type, from a line of the VM's own, in order. Its line in the record is three fields, which read back as that key. |
