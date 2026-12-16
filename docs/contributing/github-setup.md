@@ -6,7 +6,7 @@ Step 4 needs your user ID, which `gh api user --jq .id` prints, and steps 7 and 
 
 ## 1. The release keys
 
-devvm checks a release with three release keys once they're built into it ([Release keys](maintaining.md#release-keys)). Until you make them, `packaging/keys` has none and `install.sh`'s three key lines are empty, so devvm and the install script check each release with the old release key alone, and `scripts/publish.sh --local` publishes it signed with that key, as before. CI's Release workflow, `scripts/publish.sh` without `--local`, `--sign-legacy` and the co-signer refuse to run without the keys, and each refusal points here. Make each key where its holder keeps it, and never two on one machine:
+devvm checks a release with three release keys built into it ([Release keys](maintaining.md#release-keys)), which `packaging/keys` and `install.sh`'s three key lines hold. A commit without them, with no keys in `packaging/keys` and those lines empty, builds a devvm and an install script that check each release with the old release key alone, and `scripts/publish.sh --local` publishes a release signed with that key, as before. CI's Release workflow, `scripts/publish.sh` without `--local`, `--sign-legacy` and the co-signer refuse to run without the keys, and each refusal points here. Make each key where its holder keeps it, and never two on one machine:
 
 ```sh
 minisign -G -W -p packaging/keys/release-ci.pub -s ci.key                      # CI's, with no password: step 4 puts it in GitHub
@@ -16,7 +16,7 @@ minisign -G -p release-recovery.pub -s /path/on/an/offline/drive/recovery.key  #
 
 Commit the three `.pub` files to `packaging/keys/` as `release-ci.pub`, `release-cosign.pub` and `release-recovery.pub`, and copy each key into `install.sh`'s `release_ci_key`, `release_cosign_key` and `release_recovery_key` lines, all in one commit, because a devvm with one or two of the keys can't upgrade. `TestReleaseKeys` checks that the keys are all three, each a different minisign key and none of them the old release key, and `TestInstallScriptKeys` checks that `install.sh`'s lines match them. `scripts/release.sh --check-tag` refuses a tag with one or two of the keys, a key marked `PLACEHOLDER` in its comment, or lines in `install.sh` that differ. The first release built with the keys still carries the old key's signature, so every devvm before it, which has no release keys, upgrades to it. Keep `ci.key` only until step 4, then delete it, because a lost CI key is replaced by a release that the other two keys sign.
 
-The base keys, which check a published base, are three more keys made the same way, as `packaging/keys/base-ci.pub`, `base-cosign.pub` and `base-recovery.pub`. Until they're committed, devvm builds base on each machine rather than downloading it, and release candidates and releases older than 0.2.1 build without them, but `release.sh` refuses a release of 0.2.1 or later. Make them, and commit all three in one commit, which changes nothing else, before the release that's to download base, as [Release keys](maintaining.md#release-keys) describes and [Turning on the published base](maintaining.md#turning-on-the-published-base) lists in order:
+The base keys, which check a published base, are three more keys made the same way, as `packaging/keys/base-ci.pub`, `base-cosign.pub` and `base-recovery.pub`. A devvm built from a commit without them builds base on each machine rather than downloading it, and release candidates and releases older than 0.2.1 build without them, but `release.sh` refuses a release of 0.2.1 or later. Make them, and commit all three in one commit, which changes nothing else, before the release that's to download base, as [Release keys](maintaining.md#release-keys) describes and [Turning on the published base](maintaining.md#turning-on-the-published-base) lists in order:
 
 ```sh
 minisign -G -W -p packaging/keys/base-ci.pub -s base-ci.key                         # CI's, with no password: step 11 puts it in GitHub
@@ -47,7 +47,7 @@ gh api orgs/devvmhq/installations/<installation ID>/repositories --jq '.reposito
 
 ## 3. The co-signer's machine
 
-Set it up as [Setting it up](cosigner.md#setting-it-up) says, with the release key from step 1 and the app's key from step 2, then step 7 below for its notify command. Its `init` records what GitHub has published, so run `devvm-cosign@init` once the setup on this page is done and before the first release goes through it.
+Set it up as [Setting it up](cosigner.md#setting-it-up) says, with the release key from step 1 and the app's key from step 2, then [step 8](#8-where-the-co-signer-tells-you) below for its notify command. Its `init` records what GitHub has published, so run `devvm-cosign@init` once the setup on this page is done and before the first release goes through it.
 
 ## 4. The release environment
 
