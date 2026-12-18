@@ -162,6 +162,23 @@ The VM's repo counts as copied only once the whole copy is done, so a copy that 
 
 Running devvm in the folder again is also how a VM that an older devvm made, whose copy failed, gets its clone. An older devvm made every VM's repo with SHA-1 object names. When such a VM's copy failed and your repo uses SHA-256, its empty repo can't take your commits, so devvm asks before it deletes that empty repo's `.git` and makes it again. Only the repo is made again, never the VM. Without a terminal devvm leaves it and says what to run, which is devvm in a terminal, or devvm rm, then `devvm --clone`.
 
+### A folder in /tmp
+
+On a Linux machine, the VM deletes files in `/tmp` and `/var/tmp`. So for a folder there, such as `/tmp/my-repo`, the VM keeps its clone on its disk, and devvm mounts it at the folder's path each time it starts the VM, where you work as usual ([how it's kept](../internals/overview.md#an-existing-vm)). A Mac never needs this, as a folder in `/tmp` there is in `/private/tmp`, which the VM keeps. A VM that an older devvm made keeps its clone at that path itself, and devvm warns each time it starts it, so fetch the VM's work and make the VM again:
+
+```sh
+devvm clone fetch   # bring the VM's work to this machine
+devvm rm            # checks the clone for anything not fetched, then deletes the VM
+devvm --clone       # a new VM, whose clone is kept on its disk
+```
+
+After a restart from inside the VM, the folder's path there is empty until you next run devvm, which mounts the clone again. Files written at that path meanwhile would be hidden under the clone, so devvm's start fails, naming the path, and so does `devvm rm`'s check, until you move them out over [SSH by name](ssh.md#ssh-access-by-name) and run the command again:
+
+```sh
+ssh devvm-my-repo   # the VM's alias, which devvm ls lists; move the files out there
+devvm               # mounts the clone at the folder's path again
+```
+
 ## The remote
 
 devvm adds a git remote for the VM to your repo. It's named `devvm`, or `devvm-<folder>` if `devvm` is already taken, or the VM's full name if both are. The remote's URL is the VM's full name followed by the clone's path, so git connects through devvm's ssh config, and fetching needs two things:
@@ -342,7 +359,7 @@ Once the checks pass, devvm deletes the VM. If the remote still points at the VM
 | `--no-export` | the export of the agents' history, and it leaves both checks as they are |
 | `--no-clone-check` | both checks, so the VM goes with the commits this repo hasn't fetched and the uncommitted changes, and devvm warns you of that first |
 
-Use `--no-clone-check` when a check can't read the clone, such as when git in the VM is broken or the VM doesn't answer within 2 minutes, and devvm refuses and keeps the VM. Use it too when the VM doesn't start for the check, such as when its tier isn't enforced, because devvm then says what kept it from starting and keeps the VM. devvm still asks whether to delete the VM unless you also give `--force`, and it still keeps the `devvm/*` branches you fetched as `saved/devvm/` branches.
+Use `--no-clone-check` when a check can't read the clone, such as when git in the VM is broken or the VM doesn't answer within 2 minutes, and devvm refuses and keeps the VM. Use it too when the VM doesn't start for the check, such as when its tier isn't enforced, because devvm then says what kept it from starting and keeps the VM. The exception is a clone that devvm can't mount at the folder's path in the VM ([a folder in /tmp](#a-folder-in-tmp)): the check fails as the start does, and devvm doesn't suggest `--no-clone-check`, because the clone it couldn't mount was never checked, so move the files out first, as that section shows. devvm still asks whether to delete the VM unless you also give `--force`, and it still keeps the `devvm/*` branches you fetched as `saved/devvm/` branches.
 
 ## Switching a VM that exists
 

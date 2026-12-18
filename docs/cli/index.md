@@ -12,10 +12,10 @@ Every devvm command, with its arguments and flags. `devvm <command> --help` prin
 - [devvm clone](devvm_clone.md): Show or change whether this folder's VM has its own clone of the repo
 - [devvm clone add](devvm_clone_add.md): Copy one more repo into this folder's --clone VM
 - [devvm clone fetch](devvm_clone_fetch.md): Fetch the work of this folder's --clone VM into each of its repos
-- [devvm code](devvm_code.md): Open this folder's VM in VS Code over Remote-SSH
+- [devvm code](devvm_code.md): Open this folder's VM, or the VM you name, in VS Code over Remote-SSH
 - [devvm completion](devvm_completion.md): Print the shell completion script for bash, zsh or fish
-- [devvm cursor](devvm_cursor.md): Open this folder's VM in Cursor over Remote-SSH
-- [devvm desktop](devvm_desktop.md): Open this folder's VM's desktop in a VNC viewer
+- [devvm cursor](devvm_cursor.md): Open this folder's VM, or the VM you name, in Cursor over Remote-SSH
+- [devvm desktop](devvm_desktop.md): Open the desktop of this folder's VM, or the VM you name, in a VNC viewer
 - [devvm doctor](devvm_doctor.md): Check what devvm needs on this machine
 - [devvm gc](devvm_gc.md): Delete stale images, unused tools, old files and the Nix cache over its cap
 - [devvm git-protect](devvm_git-protect.md): Show or change .git protection for this folder's VM
@@ -25,7 +25,7 @@ Every devvm command, with its arguments and flags. `devvm <command> --help` prin
 - [devvm history](devvm_history.md): List the saved exports of agents' history
 - [devvm history export](devvm_history_export.md): Save this folder's VM's agent history to a .tar.gz
 - [devvm history import](devvm_history_import.md): Put an export of agent history into this folder's VM
-- [devvm host](devvm_host.md): Get this folder's VM ready for ssh and editors, and show its host name
+- [devvm host](devvm_host.md): Get this folder's VM, or the VM you name, ready for ssh and editors, and show its host name
 - [devvm images](devvm_images.md): List the images and the shared tools
 - [devvm images rm](devvm_images_rm.md): Delete images, by name or by key
 - [devvm layer](devvm_layer.md): Make image layers of your own, or change this folder's VM's layers
@@ -53,25 +53,25 @@ Every devvm command, with its arguments and flags. `devvm <command> --help` prin
 - [devvm ports add](devvm_ports_add.md): Forward more ports from this folder's VM
 - [devvm ports rm](devvm_ports_rm.md): Stop forwarding some ports from this folder's VM
 - [devvm rebuild](devvm_rebuild.md): Build an image again, and delete the old one
-- [devvm restart](devvm_restart.md): Restart this folder's VM and open a shell in it
+- [devvm restart](devvm_restart.md): Restart this folder's VM, or the VM you name, and open a shell in it
 - [devvm retention](devvm_retention.md): Show or change what devvm deletes on its own
-- [devvm rm](devvm_rm.md): Delete this folder's VM, or a VM whose folder is gone
+- [devvm rm](devvm_rm.md): Delete this folder's VM, or the VM you name
 - [devvm secret](devvm_secret.md): List the secrets kept on this machine, for VMs to use
 - [devvm secret rm](devvm_secret_rm.md): Delete a saved secret
 - [devvm secret set](devvm_secret_set.md): Save a secret on this machine
 - [devvm secret unuse](devvm_secret_unuse.md): Stop this folder's VM using a secret
 - [devvm secret use](devvm_secret_use.md): Let this folder's VM use a secret
-- [devvm setup](devvm_setup.md): Choose base's features, and new VMs' size, network tier, coding agents and layers
+- [devvm setup](devvm_setup.md): Choose your VMs' features, and new VMs' size, network tier, coding agents and layers
 - [devvm size](devvm_size.md): Show or change this folder's VM's size
 - [devvm space](devvm_space.md): Show what devvm keeps on this machine and the space it takes
 - [devvm ssh-agent](devvm_ssh-agent.md): Show or change SSH agent forwarding for this folder's VM
 - [devvm ssh-agent add](devvm_ssh-agent_add.md): Load a key into devvm's own SSH agent
 - [devvm ssh-agent rm](devvm_ssh-agent_rm.md): Remove a key from devvm's own SSH agent
-- [devvm stop](devvm_stop.md): Stop this folder's VM
+- [devvm stop](devvm_stop.md): Stop this folder's VM, or the VMs you name
 - [devvm tools](devvm_tools.md): Show or choose this folder's VM's shared tools
 - [devvm tools add](devvm_tools_add.md): Add shared tools to this folder's VM, then open a shell in it
 - [devvm tools rm](devvm_tools_rm.md): Take shared tools out of this folder's VM, then open a shell in it
 - [devvm tools update](devvm_tools_update.md): Move this folder's VM to the newest shared tools, then open a shell in it
-- [devvm update](devvm_update.md): Bring this folder's VM up to date, then open a shell in it
+- [devvm update](devvm_update.md): Bring this folder's VM, or the VM you name, up to date, then open a shell in it
 - [devvm upgrade](devvm_upgrade.md): Install devvm's newest release
 

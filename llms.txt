@@ -22,7 +22,7 @@
 - [Ports and size](https://next.devvm.dev/docs/using/ports-size.md): This page covers the ports a VM forwards to this machine and the CPUs, memory and disk it gets. You choose both when devvm makes a VM, and you can change both later with devvm ports and devvm size. …
 - [Managing VMs](https://next.devvm.dev/docs/using/vms.md): This page covers a VM from the time devvm makes it until you delete it: opening, restarting and stopping it, deleting it, listing your VMs, and what devvm does when you run a command in a subfolder or …
 - [Images and tools](https://next.devvm.dev/docs/using/images.md): Every VM is a copy of an image. An image is base with your choice of layers on it, and nothing else. A VM also gets the shared tools you chose for it, such as node or Claude Code, which are mounted …
-- [Customizing images](https://next.devvm.dev/docs/using/customizing.md): You customize images with your own layers, which add what a project needs, and by choosing base’s features, which are devvm’s optional extras that every VM gets. Your layers live in ~/.config/devvm …
+- [Customizing images](https://next.devvm.dev/docs/using/customizing.md): You customize images with your own layers, which add what a project needs, and by choosing which features, devvm’s optional extras for your shell, are enabled in your VMs. Your layers live in …
 - [Settings and files](https://next.devvm.dev/docs/using/settings.md): devvm writes nothing into your project folders. It keeps the settings you edit in ~/.config/devvm and everything it writes itself in ~/.local/share/devvm, and it reads a few environment variables. …
 - [Working on a clone](https://next.devvm.dev/docs/using/clone.md): devvm --clone gives the VM its own clone of the repo instead of mounting your folder, so nothing in the VM can touch your working tree or .git. Use it when you don’t trust what runs in the VM, such as …
 - [devcontainer.json](https://next.devvm.dev/docs/using/devcontainer.md): devvm supports the Dev Container specification, so a project’s devcontainer.json sets up its VM. When you run devvm in a folder with a .devcontainer/devcontainer.json, or else a .devcontainer.json at …
@@ -38,6 +38,7 @@
 ### Releases
 
 - [Releases](https://next.devvm.dev/docs/releases/index.md): Each release has a page here with the full story of every change it makes: what was wrong or missing, how it showed, how devvm now works, and what you do about it. The changelog on GitHub, which is …
+- [devvm 0.2.2](https://next.devvm.dev/docs/releases/0.2.2.md): This page covers 0.2.2 and every change since 0.2.1. Its main changes are that any choice of features now downloads devvm’s published base, and that devvm stop, devvm rm and the other bare verbs take …
 - [devvm 0.2.1](https://next.devvm.dev/docs/releases/0.2.1.md): This page covers 0.2.1, released on 2026-12-17, and every change since 0.1.0. 0.2.1 takes the place of 0.2.0 and 0.1.1, neither of which was released, so it holds everything their release candidates …
 
 ### Staying safe
@@ -70,10 +71,10 @@
 - [devvm clone](https://next.devvm.dev/docs/cli/devvm_clone.md): Show or change whether this folder’s VM has its own clone of the repo
 - [devvm clone add](https://next.devvm.dev/docs/cli/devvm_clone_add.md): Copy one more repo into this folder’s –clone VM
 - [devvm clone fetch](https://next.devvm.dev/docs/cli/devvm_clone_fetch.md): Fetch the work of this folder’s –clone VM into each of its repos
-- [devvm code](https://next.devvm.dev/docs/cli/devvm_code.md): Open this folder’s VM in VS Code over Remote-SSH
+- [devvm code](https://next.devvm.dev/docs/cli/devvm_code.md): Open this folder’s VM, or the VM you name, in VS Code over Remote-SSH
 - [devvm completion](https://next.devvm.dev/docs/cli/devvm_completion.md): Print the shell completion script for bash, zsh or fish
-- [devvm cursor](https://next.devvm.dev/docs/cli/devvm_cursor.md): Open this folder’s VM in Cursor over Remote-SSH
-- [devvm desktop](https://next.devvm.dev/docs/cli/devvm_desktop.md): Open this folder’s VM’s desktop in a VNC viewer
+- [devvm cursor](https://next.devvm.dev/docs/cli/devvm_cursor.md): Open this folder’s VM, or the VM you name, in Cursor over Remote-SSH
+- [devvm desktop](https://next.devvm.dev/docs/cli/devvm_desktop.md): Open the desktop of this folder’s VM, or the VM you name, in a VNC viewer
 - [devvm doctor](https://next.devvm.dev/docs/cli/devvm_doctor.md): Check what devvm needs on this machine
 - [devvm gc](https://next.devvm.dev/docs/cli/devvm_gc.md): Delete stale images, unused tools, old files and the Nix cache over its cap
 - [devvm git-protect](https://next.devvm.dev/docs/cli/devvm_git-protect.md): Show or change .git protection for this folder’s VM
@@ -83,7 +84,7 @@
 - [devvm history](https://next.devvm.dev/docs/cli/devvm_history.md): List the saved exports of agents’ history
 - [devvm history export](https://next.devvm.dev/docs/cli/devvm_history_export.md): Save this folder’s VM’s agent history to a .tar.gz
 - [devvm history import](https://next.devvm.dev/docs/cli/devvm_history_import.md): Put an export of agent history into this folder’s VM
-- [devvm host](https://next.devvm.dev/docs/cli/devvm_host.md): Get this folder’s VM ready for ssh and editors, and show its host name
+- [devvm host](https://next.devvm.dev/docs/cli/devvm_host.md): Get this folder’s VM, or the VM you name, ready for ssh and editors, and show its host name
 - [devvm images](https://next.devvm.dev/docs/cli/devvm_images.md): List the images and the shared tools
 - [devvm images rm](https://next.devvm.dev/docs/cli/devvm_images_rm.md): Delete images, by name or by key
 - [devvm layer](https://next.devvm.dev/docs/cli/devvm_layer.md): Make image layers of your own, or change this folder’s VM’s layers
@@ -111,26 +112,26 @@
 - [devvm ports add](https://next.devvm.dev/docs/cli/devvm_ports_add.md): Forward more ports from this folder’s VM
 - [devvm ports rm](https://next.devvm.dev/docs/cli/devvm_ports_rm.md): Stop forwarding some ports from this folder’s VM
 - [devvm rebuild](https://next.devvm.dev/docs/cli/devvm_rebuild.md): Build an image again, and delete the old one
-- [devvm restart](https://next.devvm.dev/docs/cli/devvm_restart.md): Restart this folder’s VM and open a shell in it
+- [devvm restart](https://next.devvm.dev/docs/cli/devvm_restart.md): Restart this folder’s VM, or the VM you name, and open a shell in it
 - [devvm retention](https://next.devvm.dev/docs/cli/devvm_retention.md): Show or change what devvm deletes on its own
-- [devvm rm](https://next.devvm.dev/docs/cli/devvm_rm.md): Delete this folder’s VM, or a VM whose folder is gone
+- [devvm rm](https://next.devvm.dev/docs/cli/devvm_rm.md): Delete this folder’s VM, or the VM you name
 - [devvm secret](https://next.devvm.dev/docs/cli/devvm_secret.md): List the secrets kept on this machine, for VMs to use
 - [devvm secret rm](https://next.devvm.dev/docs/cli/devvm_secret_rm.md): Delete a saved secret
 - [devvm secret set](https://next.devvm.dev/docs/cli/devvm_secret_set.md): Save a secret on this machine
 - [devvm secret unuse](https://next.devvm.dev/docs/cli/devvm_secret_unuse.md): Stop this folder’s VM using a secret
 - [devvm secret use](https://next.devvm.dev/docs/cli/devvm_secret_use.md): Let this folder’s VM use a secret
-- [devvm setup](https://next.devvm.dev/docs/cli/devvm_setup.md): Choose base’s features, and new VMs’ size, network tier, coding agents and layers
+- [devvm setup](https://next.devvm.dev/docs/cli/devvm_setup.md): Choose your VMs’ features, and new VMs’ size, network tier, coding agents and layers
 - [devvm size](https://next.devvm.dev/docs/cli/devvm_size.md): Show or change this folder’s VM’s size
 - [devvm space](https://next.devvm.dev/docs/cli/devvm_space.md): Show what devvm keeps on this machine and the space it takes
 - [devvm ssh-agent](https://next.devvm.dev/docs/cli/devvm_ssh-agent.md): Show or change SSH agent forwarding for this folder’s VM
 - [devvm ssh-agent add](https://next.devvm.dev/docs/cli/devvm_ssh-agent_add.md): Load a key into devvm’s own SSH agent
 - [devvm ssh-agent rm](https://next.devvm.dev/docs/cli/devvm_ssh-agent_rm.md): Remove a key from devvm’s own SSH agent
-- [devvm stop](https://next.devvm.dev/docs/cli/devvm_stop.md): Stop this folder’s VM
+- [devvm stop](https://next.devvm.dev/docs/cli/devvm_stop.md): Stop this folder’s VM, or the VMs you name
 - [devvm tools](https://next.devvm.dev/docs/cli/devvm_tools.md): Show or choose this folder’s VM’s shared tools
 - [devvm tools add](https://next.devvm.dev/docs/cli/devvm_tools_add.md): Add shared tools to this folder’s VM, then open a shell in it
 - [devvm tools rm](https://next.devvm.dev/docs/cli/devvm_tools_rm.md): Take shared tools out of this folder’s VM, then open a shell in it
 - [devvm tools update](https://next.devvm.dev/docs/cli/devvm_tools_update.md): Move this folder’s VM to the newest shared tools, then open a shell in it
-- [devvm update](https://next.devvm.dev/docs/cli/devvm_update.md): Bring this folder’s VM up to date, then open a shell in it
+- [devvm update](https://next.devvm.dev/docs/cli/devvm_update.md): Bring this folder’s VM, or the VM you name, up to date, then open a shell in it
 - [devvm upgrade](https://next.devvm.dev/docs/cli/devvm_upgrade.md): Install devvm’s newest release
 
 ### How it works
@@ -154,7 +155,6 @@
 - [Contributing](https://next.devvm.dev/docs/contributing/index.md): The rules for working in the repo, for people and coding agents alike, are in AGENTS.md. The codebase-standards skill turns what reviews of devvm’s code kept finding into a short checklist for a …
 - [Testing on other hosts](https://next.devvm.dev/docs/contributing/testing.md): For contributors. The everyday tests, CLI tests and end-to-end tests are in Contributing, and how to raise a package’s coverage baseline is in Coverage; this page is about running them on a host other …
 - [Maintaining](https://next.devvm.dev/docs/contributing/maintaining.md): For maintainers: version bumps and releases. Run the scripts with mise, which puts the pinned minisign on PATH: mise exec -- scripts/release.sh. A release you build yourself builds in a container, so …
-- [Setting up GitHub for releases](https://next.devvm.dev/docs/contributing/github-setup.md): Releases go through CI and the co-signer only once GitHub is set up for them, and until then scripts/publish.sh --local publishes them from the maintainer’s machine, as Releasing says. This page is …
 - [The co-signer](https://next.devvm.dev/docs/contributing/cosigner.md): The co-signer, devvm-cosign, is the second of the two builders that sign each devvm release and each published base. It runs on a Linux machine of the maintainer’s, and a systemd timer starts it every …
 - [The structure test and owners](https://next.devvm.dev/docs/contributing/structure.md): internal/structure parses every Go file in the repo, tests and every platform’s included, generated files left out, and checks what linters don’t. mise run test runs it. Each failure starts with its …
 - [Backends, toolchains and agents](https://next.devvm.dev/docs/contributing/extending.md): devvm runs every VM on Lima, but the rest of devvm reaches Lima only through the backend.Backend interface in internal/backend, so another backend is an addition rather than a change to the callers. A …

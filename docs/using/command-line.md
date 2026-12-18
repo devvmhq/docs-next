@@ -25,7 +25,7 @@ devvm asks a question only in a terminal, and each question has a flag or a comm
 | --- | --- |
 | the CPUs and memory new VMs get, on the first run | `--cpus` and `--memory`, or `devvm size -g`, or nothing: where devvm can't ask, new VMs get the size they would anyway |
 | the coding agents new VMs get, on the first run and in `devvm setup` | `devvm setup --agents LIST` or `devvm setup --agents none` |
-| base's features, on the first run before the new VM's summary, or on the first build | `devvm setup --features LIST` or `devvm setup --features none` |
+| the features enabled in your VMs, on the first run before the new VM's summary, or on the first build | `devvm setup --features LIST` or `devvm setup --features none` |
 | whether to customize a new VM, after its summary | `--tools`, `--agents`, `--layers`, `--network`, `--ports`, `--cpus`, `--memory` and `--disk`, or nothing: where devvm can't ask, the VM gets what the summary shows |
 | a new VM's toolchains, coding agents and layers, when you customize it | `--tools`, `--agents` and `--layers` |
 | a new VM's network tier, chosen from a list when you customize it | `--network TIER`, or `devvm network -g` with a tier for every new VM, or nothing: where devvm can't show the list, the VM gets the tier the summary shows |
@@ -90,7 +90,7 @@ A command that shows a setting when you run it bare and changes the setting when
 
 ## Shell completion
 
-`devvm completion SHELL` prints the shell completion script for `bash`, `zsh` or `fish`. The script completes commands, flags and the image names that `devvm build` and `devvm rebuild` take, including layers joined with `+` after the ones you've already typed. It also completes shared tools for `devvm tools add` and `devvm tools rm`, the lists that `--tools`, `--agents` and `--layers` take, after the names you've already typed and their commas, and `all` and `none` for `--ports` and `devvm ports`. Load it from your shell's startup file:
+`devvm completion SHELL` prints the shell completion script for `bash`, `zsh` or `fish`. The script completes commands, flags and the image names that `devvm build` and `devvm rebuild` take, including layers joined with `+` after the ones you've already typed. It also completes shared tools for `devvm tools add` and `devvm tools rm`, the lists that `--tools`, `--agents` and `--layers` take, after the names you've already typed and their commas, and `all` and `none` for `--ports` and `devvm ports`. For a command that takes a VM, such as `devvm stop`, `devvm rm` or `devvm link add`, it completes each VM's ssh alias and name, and folders once what you type is a path. Load it from your shell's startup file:
 
 | Shell | Line | In |
 | --- | --- | --- |

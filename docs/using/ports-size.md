@@ -44,7 +44,7 @@ A VM never takes a port that a program on this machine already has, a port that 
 - When a port you listed is taken by a program on this machine as the VM starts, or as you change its ports, devvm warns you and the VM runs on without that port. The next start or change that finds the port free forwards it.
 - A program that starts on a port after the VM's forward does can still bind it on all addresses, as most servers do, and then that program's `localhost` connections reach the VM.
 - When the VM's server listens on a listed port that the VM can't forward, because a program on this machine has it, the VM already forwards 256 ports, or this machine doesn't let devvm use the port, such as one below 1024 on Linux, `devvm ports` warns you and says which of these it is ([a listed port isn't forwarded](troubleshooting.md#a-listed-port-isnt-forwarded)).
-- If the forwarder can't start at all, devvm warns you and names its log, and the VM runs on without forwarded ports.
+- If the forwarder can't forward, devvm warns you with the reason, or names the forwarder's log when the forwarder started and wrote the reason there, and the VM runs on without forwarded ports.
 - The ports devvm uses for its VMs' ssh are the 17 that every browser refuses, so no page in your browser reaches a VM's ssh, and at most 17 VMs run at once ([too many VMs at once](troubleshooting.md#too-many-vms-at-once)). A VM that forwards every port leaves those 17 out, and forwards one only when you list it, which `devvm ports` and each launch warn of.
 
 **UDP isn't forwarded, on any backend.** Run the UDP client in the VM instead, or tunnel it over a forwarded TCP port with [socat](http://www.dest-unreach.org/socat/doc/socat.html), installed on both sides. For a UDP server on port 8125 in the VM, with TCP port 9125 forwarded:
@@ -97,7 +97,7 @@ devvm size -g                      # cpus=, memory= and disk= lines, empty for t
 
 ### Choosing new VMs' size
 
-devvm asks for the CPUs and memory that new VMs get on your first run, before it asks which features base gets, and again whenever you run `devvm setup`:
+devvm asks for the CPUs and memory that new VMs get on your first run, before it asks which features to enable in your VMs, and again whenever you run `devvm setup`:
 
 ```sh
 devvm setup                         # asks its questions, the size among them
@@ -108,7 +108,7 @@ Before the two questions, devvm says how many CPUs and how much memory this mach
 
 devvm doesn't ask for a value that `config.toml` sets, and says so. It saves only the values you type, where `devvm size -g` saves them, and keeps a saved disk size as it is. When you keep both values, devvm saves nothing, so new VMs go on getting the image's size. Either way, devvm prints the size new VMs get. A new size changes only the VMs made after it, and nothing is rebuilt, so existing VMs keep their size until you change it with `devvm size`.
 
-The first run asks once, because that run also chooses base's features, and devvm asks only before they're chosen. It asks only when all of these hold ([questions devvm asks](command-line.md#questions-devvm-asks)):
+The first run asks once, because that run also chooses the features, and devvm asks only before they're chosen. It asks only when all of these hold ([questions devvm asks](command-line.md#questions-devvm-asks)):
 
 - devvm runs in a terminal
 - no size is set
